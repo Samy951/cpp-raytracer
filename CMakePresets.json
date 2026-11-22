@@ -25,10 +25,23 @@
   ],
   "buildPresets": [
     { "name": "unix-debug", "configurePreset": "unix-debug" },
-    { "name": "windows-debug", "configurePreset": "windows", "configuration": "Debug" }
+    { "name": "windows-debug", "configurePreset": "windows", "configuration": "Debug" },
+    { "name": "windows-debug-run", "configurePreset": "windows", "configuration": "Debug", "targets": ["run"] },
+    { "name": "windows-debug-clean", "configurePreset": "windows", "configuration": "Debug", "targets": ["clean"] }
   ],
   "testPresets": [
     { "name": "unix-debug", "configurePreset": "unix-debug", "output": { "outputOnFailure": true } },
     { "name": "windows-debug", "configurePreset": "windows", "configuration": "Debug", "output": { "outputOnFailure": true } }
+  ],
+  "workflowPresets": [
+    {
+      "name": "windows-debug",
+      "displayName": "Configure, build and test (Windows Debug)",
+      "steps": [
+        { "type": "configure", "name": "windows" },
+        { "type": "build", "name": "windows-debug" },
+        { "type": "test", "name": "windows-debug" }
+      ]
+    }
   ]
 }

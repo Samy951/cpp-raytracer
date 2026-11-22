@@ -1,53 +1,43 @@
 # cpp-raytracer
 
-A ray tracer written in C++, as a student project. For now it is only the project's skeleton: a program that prints a greeting, and its tests.
+A ray tracer written in C++, as a student project.
 
-The discovery report is in [docs/discovery/discovery-report.md](docs/discovery/discovery-report.md).
+The discovery report is in [docs/discovery/discovery-report.md](docs/discovery/discovery-report.md), and our architecture decisions are in [docs/adr/](docs/adr/).
 
 ## Requirements
 
 - Docker Desktop (or Docker Engine on Linux), running.
 - VS Code with the Dev Containers extension, or Zed.
 
-The compiler, CMake and the debugger are inside the dev container, so every machine builds with the same tools.
+The compiler, CMake, `make` and the debugger are inside the dev container, so every machine builds with the same tools.
 
 ## Open the project in its dev container
 
 - VS Code: run **Dev Containers: Reopen in Container** from the command palette.
 - Zed: accept the **Open in Dev Container** prompt, or run `projects: open dev container`.
 
-The first start takes a few minutes: Docker builds the image, and CMake downloads Catch2, which needs internet access.
+The first start takes a few minutes: Docker builds the image, and CMake downloads its dependencies, which needs internet access.
 
 Run every command below in the editor's terminal, inside the container.
 
-## Build and run
+## Commands
 
 ```sh
-cmake --preset unix-debug            # configure (first time only)
-cmake --build --preset unix-debug    # compile
-./build/unix-debug/raytracer         # run
+make build   # configure and compile
+make run     # build, then run
+make test    # build, then run the tests
+make clean   # delete the build folder
 ```
 
-The program prints `Hello, World!`.
-
-## Test
-
-The tests use [Catch2](https://github.com/catchorg/Catch2) v3, and CTest runs them. CTest does not compile, so build first:
-
-```sh
-cmake --build --preset unix-debug
-ctest --preset unix-debug
-```
-
-Expected result: `100% tests passed, 0 tests failed out of 2`.
+`make test` ends with `100% tests passed`.
 
 ## Test-driven development
 
-Every change follows the same cycle:
+The tests use [Catch2](https://github.com/catchorg/Catch2) v3, and CTest runs them. Every change follows the same cycle:
 
-1. **Red:** write a test in `tests/` for the behaviour you want. Build and run the tests: the new test fails, or does not compile yet.
+1. **Red:** write a test in `tests/` for the behaviour you want. Run `make test`: the new test fails, or does not compile yet.
 2. **Green:** write the smallest code in `src/` that makes it pass.
-3. **Refactor:** clean up the code, then run the tests again. They must stay green.
+3. **Refactor:** clean up the code, then run `make test` again. It must stay green.
 
 A test looks like this:
 
@@ -61,24 +51,16 @@ TEST_CASE("greeting uses the given name", "[greeting]") {
 }
 ```
 
-To add a test file, create `tests/test_<topic>.cpp` and add it to the `add_executable` list in [tests/CMakeLists.txt](tests/CMakeLists.txt). To run only some tests, filter by name: `ctest --preset unix-debug -R greeting`.
+To add a test file, create it under `tests/` and add it to the `add_executable` list in [tests/CMakeLists.txt](tests/CMakeLists.txt).
 
 ## Without the dev container
 
-On Windows, with Visual Studio 2022 ("Desktop development with C++") and CMake 3.25 or newer:
+On Windows, with Visual Studio 2022 ("Desktop development with C++") and CMake 3.25 or newer, `make` is not available, so use the presets:
 
 ```powershell
-cmake --preset windows
-cmake --build --preset windows-debug
-.\build\windows\Debug\raytracer.exe
-ctest --preset windows-debug
+cmake --workflow --preset windows-debug      # configure, build and test
+cmake --build --preset windows-debug-run     # build, then run
+cmake --build --preset windows-debug-clean   # clean
 ```
 
-On macOS or Linux, install a C++20 compiler and CMake 3.25 or newer, then use the same commands as in the container.
-
-## Layout
-
-- `src/`: the code. Everything except `main.cpp` goes into the `raytracer_core` library, which the program and the tests share.
-- `tests/`: the unit tests.
-- `.devcontainer/`: the dev container's image and settings.
-- `docs/`: project documents.
+On macOS or Linux, install a C++20 compiler, CMake 3.25 or newer and `make`, then use the same commands as in the container.
