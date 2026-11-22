@@ -9,6 +9,8 @@ class Ray {
 
     Vector origin() const;
     Vector direction() const;
+    // The point on the ray at t: origin + t * direction.
+    Vector at(double t) const;
 
   private:
     Vector _origin;

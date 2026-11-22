@@ -14,3 +14,6 @@ class Colour {
     double _g;
     double _b;
 };
+
+// Scales each of r, g and b, with the number on the left: 0.5 * colour. Used to darken a surface in the shade.
+Colour operator*(double t, const Colour& colour);
