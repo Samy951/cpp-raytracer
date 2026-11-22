@@ -1,8 +1,25 @@
 # cpp-raytracer
 
-A ray tracer written in C++, as a student project.
+A ray tracer written in C++, as a student project. `make run` renders a red ball on a grey floor, lit by the sun, to `image.png`.
 
-The discovery report is in [docs/discovery/discovery-report.md](docs/discovery/discovery-report.md), and our architecture decisions are in [docs/adr/](docs/adr/).
+## Documents
+
+- [Discovery report](docs/discovery/discovery-report.md): the client's problem, the interview and the state of the art.
+- [Domain model](docs/domain/domain-model.md): the concepts of the domain and how they relate.
+- [Architecture decisions](docs/adr/): every decision we made, and why.
+
+## Code layout
+
+One folder per concept ([ADR 6](docs/adr/0006-folder-per-concept.md)), with its tests in the matching folder under `tests/`:
+
+- `src/math/`: `Vector`.
+- `src/colour/`: `Colour`.
+- `src/geometry/`: `Ray`, `Hit`, the `Shape` interface, `Sphere` and `Plane`.
+- `src/material/`: `Material`, Lambert's law.
+- `src/scene/`: `Scene`, the shapes and the sun.
+- `src/render/`: `Camera` and `trace`.
+- `src/image/`: `Image`.
+- `src/output/`: `ImageSaver` and `PngSaver`.
 
 ## Requirements
 
