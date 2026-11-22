@@ -11,8 +11,8 @@ class Camera {
     Camera(const Vector& eye, const Vector& screenCentre, double screenWidth);
 
     // The ray from the eye through the centre of a pixel. Pixels are counted from the top left.
-    Ray rayThroughPixel(int column, int row, int width, int height) const;
-    Image render(const Scene& scene, int width, int height) const;
+    Ray rayThroughPixel(unsigned int x, unsigned int y, unsigned int width, unsigned int height) const;
+    Image render(const Scene& scene, unsigned int width, unsigned int height) const;
 
   private:
     Vector _eye;

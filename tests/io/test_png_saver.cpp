@@ -5,7 +5,7 @@
 #include "colour/colour.h"
 #include "image/image.h"
 #include "lodepng.h"
-#include "output/png_saver.h"
+#include "io/png_saver.h"
 
 // 0.5 * 255 = 127.5, rounded to 128. The orange pixel is the second of the top row.
 TEST_CASE("a PNG file holds the pixels row by row, from the top", "[png]") {

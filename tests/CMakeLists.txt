@@ -13,7 +13,9 @@ FetchContent_MakeAvailable(Catch2)
 add_executable(raytracer_tests
   test_helpers.cpp
   colour/test_colour.cpp
-  material/test_material.cpp
+  light/test_light.cpp
+  material/test_flat_shader.cpp
+  material/test_lambert_shader.cpp
   geometry/test_ray.cpp
   geometry/test_sphere.cpp
   geometry/test_plane.cpp
@@ -22,7 +24,7 @@ add_executable(raytracer_tests
   render/test_camera.cpp
   render/test_trace.cpp
   image/test_image.cpp
-  output/test_png_saver.cpp
+  io/test_png_saver.cpp
 )
 # Lets any test file write #include "test_helpers.h".
 target_include_directories(raytracer_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

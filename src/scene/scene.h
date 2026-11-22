@@ -4,23 +4,22 @@
 #include <optional>
 #include <vector>
 
-#include "geometry/hit.h"
+#include "geometry/hit_info.h"
 #include "geometry/ray.h"
 #include "geometry/shape.h"
-#include "math/vector.h"
+#include "light/light.h"
 
-// Everything in the world: the shapes, which the scene owns, and the direction towards the sun.
+// Everything in the world: the shapes, which the scene owns, and the light.
 class Scene {
   public:
-    // toLight may have any length: the scene keeps it as a unit vector.
-    explicit Scene(const Vector& toLight);
+    explicit Scene(const Light& light);
 
     void add(std::unique_ptr<Shape> shape);
-    Vector toLight() const;
+    Light light() const;
     // The hit with the smallest t among all the shapes, or nothing.
-    std::optional<Hit> nearestHit(const Ray& ray) const;
+    std::optional<HitInfo> nearestHit(const Ray& ray) const;
 
   private:
-    Vector _toLight;
+    Light _light;
     std::vector<std::unique_ptr<Shape>> _shapes;
 };

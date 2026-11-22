@@ -5,10 +5,12 @@
 #include <optional>
 
 #include "colour/colour.h"
-#include "geometry/hit.h"
+#include "geometry/hit_info.h"
 #include "geometry/plane.h"
 #include "geometry/ray.h"
 #include "geometry/sphere.h"
+#include "light/light.h"
+#include "material/flat_shader.h"
 #include "material/material.h"
 #include "math/vector.h"
 #include "scene/scene.h"
@@ -16,38 +18,46 @@
 
 using Catch::Matchers::WithinAbs;
 
-// (0, 3, -4) has length 5.
-TEST_CASE("a scene keeps the direction towards the light as a unit vector", "[scene]") {
-    Scene scene(Vector(0, 3, -4));
-    requireVectorsEqual(scene.toLight(), Vector(0, 0.6, -0.8));
+static Light lightBehindTheEye() {
+    return Light(Vector(0, 0, -10), Colour(1, 1, 1));
+}
+
+TEST_CASE("a scene gives back its light", "[scene]") {
+    Scene scene(Light(Vector(-1, 2, -3), Colour(1, 0.5, 0)));
+    requireVectorsEqual(scene.light().position(), Vector(-1, 2, -3));
+    requireColoursEqual(scene.light().colour(), Colour(1, 0.5, 0));
 }
 
 // The ray hits the red sphere at t = 5. A blue wall at z = 2 is hit at t = 3, one at z = 20 at t = 21.
 TEST_CASE("the nearest hit wins, when it is the shape added last", "[scene]") {
-    Scene scene(Vector(0, 0, -1));
-    scene.add(std::make_unique<Sphere>(Vector(0, 0, 9), 5, Material(Colour(1, 0, 0))));
-    scene.add(std::make_unique<Plane>(Vector(0, 0, 2), Vector(0, 0, -1), Material(Colour(0, 0, 1))));
+    std::shared_ptr<Material> red = std::make_shared<FlatShader>(Colour(1, 0, 0));
+    std::shared_ptr<Material> blue = std::make_shared<FlatShader>(Colour(0, 0, 1));
+    Scene scene(lightBehindTheEye());
+    scene.add(std::make_unique<Sphere>(Vector(0, 0, 9), 5, red));
+    scene.add(std::make_unique<Plane>(Vector(0, 0, 2), Vector(0, 0, -1), blue));
     Ray ray(Vector(0, 0, -1), Vector(0, 0, 1));
-    std::optional<Hit> hit = scene.nearestHit(ray);
+    std::optional<HitInfo> hit = scene.nearestHit(ray);
     REQUIRE(hit.has_value());
     REQUIRE_THAT(hit->t, WithinAbs(3, tolerance));
-    requireColoursEqual(hit->material.colour(), Colour(0, 0, 1));
+    REQUIRE(hit->material == blue.get());
 }
 
 TEST_CASE("the nearest hit wins, when it is the shape added first", "[scene]") {
-    Scene scene(Vector(0, 0, -1));
-    scene.add(std::make_unique<Sphere>(Vector(0, 0, 9), 5, Material(Colour(1, 0, 0))));
-    scene.add(std::make_unique<Plane>(Vector(0, 0, 20), Vector(0, 0, -1), Material(Colour(0, 0, 1))));
+    std::shared_ptr<Material> red = std::make_shared<FlatShader>(Colour(1, 0, 0));
+    std::shared_ptr<Material> blue = std::make_shared<FlatShader>(Colour(0, 0, 1));
+    Scene scene(lightBehindTheEye());
+    scene.add(std::make_unique<Sphere>(Vector(0, 0, 9), 5, red));
+    scene.add(std::make_unique<Plane>(Vector(0, 0, 20), Vector(0, 0, -1), blue));
     Ray ray(Vector(0, 0, -1), Vector(0, 0, 1));
-    std::optional<Hit> hit = scene.nearestHit(ray);
+    std::optional<HitInfo> hit = scene.nearestHit(ray);
     REQUIRE(hit.has_value());
     REQUIRE_THAT(hit->t, WithinAbs(5, tolerance));
-    requireColoursEqual(hit->material.colour(), Colour(1, 0, 0));
+    REQUIRE(hit->material == red.get());
 }
 
 TEST_CASE("a ray that misses every shape hits nothing", "[scene]") {
-    Scene scene(Vector(0, 0, -1));
-    scene.add(std::make_unique<Sphere>(Vector(6, 0, 9), 5, Material(Colour(1, 0, 0))));
+    Scene scene(lightBehindTheEye());
+    scene.add(std::make_unique<Sphere>(Vector(6, 0, 9), 5, std::make_shared<FlatShader>(Colour(1, 0, 0))));
     Ray ray(Vector(0, 0, -1), Vector(0, 0, 1));
     REQUIRE_FALSE(scene.nearestHit(ray).has_value());
 }

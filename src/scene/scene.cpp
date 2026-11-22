@@ -2,18 +2,18 @@
 
 #include <utility>
 
-Scene::Scene(const Vector& toLight) : _toLight(toLight.normalised()) {}
+Scene::Scene(const Light& light) : _light(light) {}
 
 void Scene::add(std::unique_ptr<Shape> shape) {
     _shapes.push_back(std::move(shape));
 }
 
-Vector Scene::toLight() const { return _toLight; }
+Light Scene::light() const { return _light; }
 
-std::optional<Hit> Scene::nearestHit(const Ray& ray) const {
-    std::optional<Hit> nearest;
+std::optional<HitInfo> Scene::nearestHit(const Ray& ray) const {
+    std::optional<HitInfo> nearest;
     for (const std::unique_ptr<Shape>& shape : _shapes) {
-        std::optional<Hit> hit = shape->hit(ray);
+        std::optional<HitInfo> hit = shape->hit(ray);
         if (hit && (!nearest || hit->t < nearest->t)) {
             nearest = hit;
         }

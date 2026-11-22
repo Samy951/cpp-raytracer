@@ -1,12 +1,16 @@
 #include "geometry/sphere.h"
 
 #include <cmath>
+#include <utility>
 
-Sphere::Sphere(const Vector& centre, double radius, const Material& material)
-    : _centre(centre), _radius(radius), _material(material) {}
+Sphere::Sphere(const Vector& centre, double radius, std::shared_ptr<Material> material)
+    : _centre(centre), _radius(radius), _material(std::move(material)) {}
+
+Vector Sphere::centre() const { return _centre; }
+double Sphere::radius() const { return _radius; }
 
 // |O + tD - C| = r gives a t^2 + b t + c = 0, with L = O - C.
-std::optional<Hit> Sphere::hit(const Ray& ray) const {
+std::optional<HitInfo> Sphere::hit(const Ray& ray) const {
     Vector O = ray.origin();
     Vector D = ray.direction();
     Vector L = O - _centre;
@@ -17,7 +21,8 @@ std::optional<Hit> Sphere::hit(const Ray& ray) const {
     if (discriminant < 0.0) {
         return std::nullopt;
     }
-    // t1 <= t2. The nearest hit in front is t1, or t2 when the ray starts inside the sphere.
+    // t1 <= t2. Negative t are behind the ray's origin and ignored: the closest one in front is
+    // t1, or t2 when the ray starts inside the sphere.
     double t1 = (-b - std::sqrt(discriminant)) / (2.0 * a);
     double t2 = (-b + std::sqrt(discriminant)) / (2.0 * a);
     double t;
@@ -30,6 +35,6 @@ std::optional<Hit> Sphere::hit(const Ray& ray) const {
     }
     Vector point = ray.at(t);
     // P - C has the length of the radius, so dividing by the radius gives a unit normal, pointing out.
-    Vector normal = (1.0 / _radius) * (point - _centre);
-    return Hit{t, point, normal, _material};
+    Vector normal = (point - _centre) * (1.0 / _radius);
+    return HitInfo{t, point, normal, _material.get()};
 }

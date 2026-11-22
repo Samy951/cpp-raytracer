@@ -1,4 +1,4 @@
-#include "output/png_saver.h"
+#include "io/png_saver.h"
 
 #include <cmath>
 #include <stdexcept>
@@ -13,9 +13,9 @@ static unsigned char toByte(double value) {
 
 void PngSaver::save(const Image& image, const std::string& path) const {
     std::vector<unsigned char> bytes;
-    for (int row = 0; row < image.height(); row++) {
-        for (int column = 0; column < image.width(); column++) {
-            Colour colour = image.pixel(column, row);
+    for (unsigned int y = 0; y < image.height(); y++) {
+        for (unsigned int x = 0; x < image.width(); x++) {
+            Colour colour = image.pixel(x, y);
             bytes.push_back(toByte(colour.r()));
             bytes.push_back(toByte(colour.g()));
             bytes.push_back(toByte(colour.b()));

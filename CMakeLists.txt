@@ -29,7 +29,9 @@ target_include_directories(lodepng PUBLIC ${lodepng_SOURCE_DIR})
 add_library(raytracer_core
   src/math/vector.cpp
   src/colour/colour.cpp
-  src/material/material.cpp
+  src/light/light.cpp
+  src/material/flat_shader.cpp
+  src/material/lambert_shader.cpp
   src/geometry/ray.cpp
   src/geometry/sphere.cpp
   src/geometry/plane.cpp
@@ -37,9 +39,9 @@ add_library(raytracer_core
   src/render/camera.cpp
   src/render/trace.cpp
   src/image/image.cpp
-  src/output/png_saver.cpp)
+  src/io/png_saver.cpp)
 target_include_directories(raytracer_core PUBLIC src)
-# PRIVATE: only src/output/ uses LodePNG, and the rest of the code can't include it.
+# PRIVATE: only src/io/ uses LodePNG, and the rest of the code can't include it.
 target_link_libraries(raytracer_core PRIVATE raytracer_warnings lodepng)
 
 add_executable(raytracer src/main.cpp)

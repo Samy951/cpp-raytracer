@@ -16,8 +16,26 @@ TEST_CASE("a - b subtracts each component", "[vector]") {
     requireVectorsEqual(Vector(4, 5, 6) - Vector(1, 1, 2), Vector(3, 4, 4));
 }
 
+TEST_CASE("(1, 2, 3) + (4, 5, 6) is (5, 7, 9)", "[vector]") {
+    Vector v1(1, 2, 3);
+    Vector v2(4, 5, 6);
+    Vector v3 = v1 + v2;
+    requireVectorsEqual(v3, Vector(5, 7, 9));
+}
+
+TEST_CASE("(-1, 4, 0) - (-5, 2, 1) is (4, 2, -1)", "[vector]") {
+    Vector v1(-1, 4, 0);
+    Vector v2(-5, 2, 1);
+    Vector v3 = v1 - v2;
+    requireVectorsEqual(v3, Vector(4, 2, -1));
+}
+
 TEST_CASE("t * v scales each component", "[vector]") {
     requireVectorsEqual(2.0 * Vector(3, -4, 1), Vector(6, -8, 2));
+}
+
+TEST_CASE("v * t scales each component too", "[vector]") {
+    requireVectorsEqual(Vector(3, -4, 1) * 2.0, Vector(6, -8, 2));
 }
 
 TEST_CASE("O + t * D gives the point on the ray at t", "[vector]") {
@@ -40,6 +58,7 @@ TEST_CASE("length follows Pythagoras", "[vector]") {
 }
 
 TEST_CASE("normalised keeps the direction and gives length 1", "[vector]") {
+    requireVectorsEqual(Vector(3, 4, 0).normalised(), Vector(3.0 / 5, 4.0 / 5, 0));
     requireVectorsEqual(Vector(3, -4, 0).normalised(), Vector(0.6, -0.8, 0));
     REQUIRE_THAT(Vector(3, 4, 12).normalised().length(), WithinAbs(1, tolerance));
 }

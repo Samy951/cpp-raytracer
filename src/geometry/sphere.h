@@ -1,8 +1,9 @@
 #pragma once
 
+#include <memory>
 #include <optional>
 
-#include "geometry/hit.h"
+#include "geometry/hit_info.h"
 #include "geometry/ray.h"
 #include "geometry/shape.h"
 #include "material/material.h"
@@ -10,12 +11,15 @@
 
 class Sphere : public Shape {
   public:
-    Sphere(const Vector& centre, double radius, const Material& material);
+    // The material can be shared with other shapes.
+    Sphere(const Vector& centre, double radius, std::shared_ptr<Material> material);
 
-    std::optional<Hit> hit(const Ray& ray) const override;
+    Vector centre() const;
+    double radius() const;
+    std::optional<HitInfo> hit(const Ray& ray) const override;
 
   private:
     Vector _centre;
     double _radius;
-    Material _material;
+    std::shared_ptr<Material> _material;
 };

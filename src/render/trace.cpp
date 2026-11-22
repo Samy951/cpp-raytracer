@@ -2,12 +2,14 @@
 
 #include <optional>
 
-#include "geometry/hit.h"
+#include "geometry/hit_info.h"
+#include "material/material.h"
 
 Colour trace(const Ray& ray, const Scene& scene) {
-    std::optional<Hit> hit = scene.nearestHit(ray);
+    std::optional<HitInfo> hit = scene.nearestHit(ray);
     if (!hit) {
+        // No valid hit: nothing to shade.
         return Colour(0, 0, 0);
     }
-    return hit->material.shade(hit->normal, scene.toLight());
+    return hit->material->shade(*hit, scene.light());
 }

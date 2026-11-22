@@ -31,3 +31,7 @@ Vector Vector::normalised() const {
 Vector operator*(double t, const Vector& v) {
     return Vector(t * v.x(), t * v.y(), t * v.z());
 }
+
+Vector operator*(const Vector& v, double t) {
+    return t * v;
+}

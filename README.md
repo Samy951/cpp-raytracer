@@ -1,6 +1,6 @@
 # cpp-raytracer
 
-A ray tracer written in C++, as a student project. `make run` renders a red ball on a grey floor, lit by the sun, to `image.png`.
+A ray tracer written in C++, as a student project. `make run` renders a red ball on a grey floor, lit by a far-away light that plays the sun, to `image.png`.
 
 ## Documents
 
@@ -14,12 +14,13 @@ One folder per concept ([ADR 6](docs/adr/0006-folder-per-concept.md)), with its 
 
 - `src/math/`: `Vector`.
 - `src/colour/`: `Colour`.
-- `src/geometry/`: `Ray`, `Hit`, the `Shape` interface, `Sphere` and `Plane`.
-- `src/material/`: `Material`, Lambert's law.
-- `src/scene/`: `Scene`, the shapes and the sun.
+- `src/geometry/`: `Ray`, `HitInfo`, the `Shape` interface, `Sphere` and `Plane`.
+- `src/material/`: the `Material` interface, `FlatShader` and `LambertShader`.
+- `src/light/`: `Light`, a point light.
+- `src/scene/`: `Scene`, the shapes and the light.
 - `src/render/`: `Camera` and `trace`.
 - `src/image/`: `Image`.
-- `src/output/`: `ImageSaver` and `PngSaver`.
+- `src/io/`: `ImageSaver` and `PngSaver`.
 
 ## Requirements
 

@@ -15,7 +15,7 @@ We compared four options:
 
 We will save images with LodePNG. CMake downloads it with `FetchContent`, as for Catch2, pinned to commit `7b2893e35891c0c85bee5595caafaf3c2044b409`, because LodePNG has no releases. It has no CMake project of its own, so our `CMakeLists.txt` builds it as a static library.
 
-Only `src/output/` uses LodePNG, behind our own interface, `ImageSaver`, implemented by `PngSaver`. `raytracer_core` links LodePNG as `PRIVATE`, so the rest of the code can't include it.
+Only `src/io/` uses LodePNG, behind our own interface, `ImageSaver`, implemented by `PngSaver`. `raytracer_core` links LodePNG as `PRIVATE`, so the rest of the code can't include it.
 
 ## Status
 
@@ -23,7 +23,7 @@ Proposed
 
 ## Consequences
 
-- The client can open our images in any viewer. A 400 × 300 picture takes less than a kilobyte, where a text PPM would take about 800 KB.
+- The client can open our images in any viewer. Our 400 × 300 picture takes about 11 KB, where a text PPM of the same size takes hundreds of kilobytes.
 - LodePNG is two files with no dependencies, and it is not added to the dev container: CMake downloads it.
 - The first configure needs internet access to download it, in the dev container and in CI.
 - LodePNG has no releases, so we pin a commit, and upgrading it is a manual change.

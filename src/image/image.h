@@ -4,20 +4,20 @@
 
 #include "colour/colour.h"
 
-// A grid of colours, counted from the top left: column 0, row 0. A new image is black.
+// A grid of colours. Pixel (0, 0) is the top left: x goes right along a row, y goes down. A new image is black.
 class Image {
   public:
-    Image(int width, int height);
+    Image(unsigned int width, unsigned int height);
 
-    int width() const;
-    int height() const;
-    Colour pixel(int column, int row) const;
-    void setPixel(int column, int row, const Colour& colour);
+    unsigned int width() const;
+    unsigned int height() const;
+    Colour pixel(unsigned int x, unsigned int y) const;
+    void setPixel(unsigned int x, unsigned int y, const Colour& colour);
 
   private:
-    int index(int column, int row) const;
+    unsigned int index(unsigned int x, unsigned int y) const;
 
-    int _width;
-    int _height;
+    unsigned int _width;
+    unsigned int _height;
     std::vector<Colour> _pixels;
 };

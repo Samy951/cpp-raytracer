@@ -1,0 +1,12 @@
+#include <catch2/catch_test_macros.hpp>
+
+#include "colour/colour.h"
+#include "light/light.h"
+#include "math/vector.h"
+#include "test_helpers.h"
+
+TEST_CASE("a light gives back its position and colour", "[light]") {
+    Light light(Vector(-1, 2, -3), Colour(1, 0.5, 0));
+    requireVectorsEqual(light.position(), Vector(-1, 2, -3));
+    requireColoursEqual(light.colour(), Colour(1, 0.5, 0));
+}

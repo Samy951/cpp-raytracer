@@ -21,5 +21,6 @@ class Vector {
     double _z;
 };
 
-// Scaling, with the number on the left as in the maths: 2 * v.
+// Scaling, with the number on either side: 2 * v, or v * 2.
 Vector operator*(double t, const Vector& v);
+Vector operator*(const Vector& v, double t);

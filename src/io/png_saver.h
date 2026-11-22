@@ -3,7 +3,7 @@
 #include <string>
 
 #include "image/image.h"
-#include "output/image_saver.h"
+#include "io/image_saver.h"
 
 // Saves an image as a PNG file, with LodePNG.
 class PngSaver : public ImageSaver {
