@@ -44,14 +44,17 @@ A test looks like this:
 ```cpp
 #include <catch2/catch_test_macros.hpp>
 
-#include "greeting.h"
+#include "math/vector.h"
+#include "test_helpers.h"
 
-TEST_CASE("greeting uses the given name", "[greeting]") {
-    REQUIRE(greeting("Ray") == "Hello, Ray!");
+TEST_CASE("a + b adds each component", "[vector]") {
+    requireVectorsEqual(Vector(3, 4, 0) + Vector(4, -3, 0), Vector(7, 1, 0));
 }
 ```
 
-To add a test file, create it under `tests/` and add it to the `add_executable` list in [tests/CMakeLists.txt](tests/CMakeLists.txt).
+Expected values come from the maths, worked out by hand. Doubles are compared with a tolerance, using the helpers in [tests/test_helpers.h](tests/test_helpers.h).
+
+To add a test file, create it in the folder under `tests/` that matches the code's folder under `src/`, and add it to the `add_executable` list in [tests/CMakeLists.txt](tests/CMakeLists.txt).
 
 ## Without the dev container
 
