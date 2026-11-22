@@ -64,3 +64,14 @@ cmake --build --preset windows-debug-clean   # clean
 ```
 
 On macOS or Linux, install a C++20 compiler, CMake 3.25 or newer and `make`, then use the same commands as in the container.
+
+## Contributing
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): set up the dev container, the commands, how we work with TDD, how we use ADRs, and how to submit a change.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): how we treat each other.
+- Pull requests and issues come with templates, in [.github/](.github/).
+- Every pull request is built and tested in the dev container by the [CI](.github/workflows/ci.yml).
+
+## Licence
+
+[MIT](LICENSE).

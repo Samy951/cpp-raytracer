@@ -19,3 +19,10 @@ Our architecture decisions are in `docs/adr/`. Read them before changing the bui
 
 - Never go against an accepted ADR. To change a decision, write a new ADR with status Proposed and ask me.
 - Never set an ADR to Accepted.
+
+## Contributing
+
+- How to contribute, for humans and AI alike: [CONTRIBUTING.md](CONTRIBUTING.md).
+- Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Licence: [MIT](LICENSE).
+- Pull request and issue templates are in `.github/`. The CI in `.github/workflows/ci.yml` runs `make test` in the dev container on every pull request.
+- Never publish anything, push, or change the repository's visibility without asking me.
