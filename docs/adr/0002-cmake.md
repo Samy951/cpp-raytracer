@@ -20,7 +20,7 @@ The tests run with CTest, which comes with CMake: `ctest --preset unix-debug`.
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 

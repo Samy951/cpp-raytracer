@@ -15,7 +15,7 @@ A `Light` is a point light, with a private position and a private colour, and th
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 

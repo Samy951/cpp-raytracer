@@ -24,7 +24,7 @@ The preset defaults to `unix-debug`, and can be changed with `make test PRESET=.
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 

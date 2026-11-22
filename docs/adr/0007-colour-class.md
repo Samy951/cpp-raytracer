@@ -16,7 +16,7 @@ We considered:
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 

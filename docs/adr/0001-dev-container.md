@@ -16,7 +16,7 @@ We will develop inside a dev container, described in `.devcontainer/`. Its image
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 

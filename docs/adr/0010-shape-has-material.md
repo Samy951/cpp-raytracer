@@ -22,7 +22,7 @@ A shape has a material, and the material is a strategy:
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 

@@ -19,7 +19,7 @@ Only `src/io/` uses LodePNG, behind our own interface, `ImageSaver`, implemented
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 

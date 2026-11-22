@@ -22,7 +22,7 @@ Includes always start from `src/`, for example `#include "math/vector.h"`.
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 
