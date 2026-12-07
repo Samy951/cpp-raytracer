@@ -18,7 +18,7 @@ CMake downloads the stb project with `FetchContent`, as for Catch2 and LodePNG, 
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 
