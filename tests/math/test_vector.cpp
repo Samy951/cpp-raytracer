@@ -52,6 +52,24 @@ TEST_CASE("dot multiplies in pairs, then adds", "[vector]") {
     REQUIRE(Vector(3, 4, 12).dot(Vector(4, 3, 1)) == 36);
 }
 
+// a x b = (ay bz - az by, az bx - ax bz, ax by - ay bx).
+TEST_CASE("cross of x and y is z", "[vector]") {
+    requireVectorsEqual(Vector(1, 0, 0).cross(Vector(0, 1, 0)), Vector(0, 0, 1));
+}
+
+// (3*7 - 4*6, 4*5 - 2*7, 2*6 - 3*5) = (-3, 6, -3).
+TEST_CASE("cross multiplies in crossed pairs", "[vector]") {
+    requireVectorsEqual(Vector(2, 3, 4).cross(Vector(5, 6, 7)), Vector(-3, 6, -3));
+}
+
+// (-3, 6, -3) . (2, 3, 4) = -6 + 18 - 12 = 0, and (-3, 6, -3) . (5, 6, 7) = -15 + 36 - 21 = 0.
+TEST_CASE("cross is at right angles to both vectors", "[vector]") {
+    Vector a(2, 3, 4);
+    Vector b(5, 6, 7);
+    REQUIRE(a.cross(b).dot(a) == 0);
+    REQUIRE(a.cross(b).dot(b) == 0);
+}
+
 TEST_CASE("length follows Pythagoras", "[vector]") {
     REQUIRE(Vector(3, -4, 0).length() == 5);
     REQUIRE(Vector(3, 4, 12).length() == 13);

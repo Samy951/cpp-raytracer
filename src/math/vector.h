@@ -12,6 +12,8 @@ class Vector {
     Vector operator+(const Vector& other) const;
     Vector operator-(const Vector& other) const;
     double dot(const Vector& other) const;
+    // The cross product: a vector at right angles to both. Used for a triangle's normal.
+    Vector cross(const Vector& other) const;
     double length() const;
     Vector normalised() const;
 
