@@ -25,6 +25,20 @@ FetchContent_MakeAvailable(lodepng)
 add_library(lodepng STATIC ${lodepng_SOURCE_DIR}/lodepng.cpp)
 target_include_directories(lodepng PUBLIC ${lodepng_SOURCE_DIR})
 
+# stb_image_write writes our JPEG files, and stb_image reads them back in the tests (ADR 12).
+# The stb headers hold their own code: this generated file compiles it once, into the stb library.
+FetchContent_Declare(
+  stb
+  GIT_REPOSITORY https://github.com/nothings/stb.git
+  GIT_TAG        6b5799bae8a1fe3792691ef4b72ae26434c3e799
+)
+FetchContent_MakeAvailable(stb)
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/stb_implementation.cpp
+  "#define STB_IMAGE_WRITE_IMPLEMENTATION\n#include \"stb_image_write.h\"\n"
+  "#define STB_IMAGE_IMPLEMENTATION\n#include \"stb_image.h\"\n")
+add_library(stb STATIC ${CMAKE_CURRENT_BINARY_DIR}/stb_implementation.cpp)
+target_include_directories(stb SYSTEM PUBLIC ${stb_SOURCE_DIR})
+
 # All real code lives in a library so that tests and the app share it.
 add_library(raytracer_core
   src/math/vector.cpp
@@ -40,10 +54,11 @@ add_library(raytracer_core
   src/render/camera.cpp
   src/render/trace.cpp
   src/image/image.cpp
-  src/io/png_saver.cpp)
+  src/io/png_saver.cpp
+  src/io/jpeg_saver.cpp)
 target_include_directories(raytracer_core PUBLIC src)
-# PRIVATE: only src/io/ uses LodePNG, and the rest of the code can't include it.
-target_link_libraries(raytracer_core PRIVATE raytracer_warnings lodepng)
+# PRIVATE: only src/io/ uses LodePNG and stb, and the rest of the code can't include them.
+target_link_libraries(raytracer_core PRIVATE raytracer_warnings lodepng stb)
 
 add_executable(raytracer src/main.cpp)
 target_link_libraries(raytracer PRIVATE raytracer_core raytracer_warnings)
